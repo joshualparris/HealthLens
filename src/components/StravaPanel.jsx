@@ -78,8 +78,8 @@ export default function StravaPanel() {
       <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <div className="rounded-3xl border border-slate-border bg-ink p-4">
           <p className="text-xs uppercase tracking-[0.35em] text-slate-ui">Connection</p>
-          <p className="mt-3 text-xl font-semibold text-white">{status?.connected ? 'Connected' : 'Not connected'}</p>
-          <p className="mt-1 text-sm text-slate-ui">{status?.scope || 'OAuth required'}</p>
+          <p className="mt-3 text-xl font-semibold text-white">{error ? 'Private / unavailable' : status?.connected ? 'Connected' : status ? 'Not connected' : 'Unknown'}</p>
+          <p className="mt-1 text-sm text-slate-ui">{error ? 'Owner authentication required' : status?.scope || 'OAuth required'}</p>
         </div>
         <div className="rounded-3xl border border-slate-border bg-ink p-4">
           <p className="text-xs uppercase tracking-[0.35em] text-slate-ui">Activities</p>
@@ -99,7 +99,7 @@ export default function StravaPanel() {
       </div>
 
       <div className="mt-4 rounded-3xl border border-slate-border bg-ink p-4 text-sm text-slate-ui">
-        <strong className="text-white">Activity types:</strong> {sportSummary || 'No Strava activity types synced yet.'}
+        <strong className="text-white">Activity types:</strong> {error ? 'Private status unavailable.' : sportSummary || 'No Strava activity types synced yet.'}
         {typeof status?.heartRateActivities === 'number' && (
           <span className="block mt-2">Heart-rate activities: {status.heartRateActivities}</span>
         )}

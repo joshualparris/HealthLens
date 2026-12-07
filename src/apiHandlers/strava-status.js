@@ -1,3 +1,4 @@
+import { createPrivateStatusHandler } from '../apiLib/private-status.js'
 import supabaseAdmin from '../apiLib/supabaseServer.js'
 import { requireBearerSecret } from '../apiLib/apiAuth.js'
 
@@ -65,19 +66,4 @@ export async function createStravaStatus({ supabaseClient = supabaseAdmin, env =
   }
 }
 
-export default async function handler(req, res) {
-  if (req.method !== 'GET') {
-    res.status(405).json({ error: 'Method not allowed' })
-    return
-  }
-
-  if (!requireBearerSecret(req, res, process.env.HEALTHLENS_SYNC_SECRET, 'HEALTHLENS_SYNC_SECRET')) return
-
-  try {
-    const status = await createStravaStatus({ days: req.query?.days || 90 })
-    res.status(200).json(status)
-  } catch (err) {
-    console.error('Strava status failed:', err?.message || 'unknown error')
-    res.status(500).json({ connected: false, error: 'Unable to read Strava status' })
-  }
-}
+export default createPrivateStatusHandler({ load: createStravaStatus })
